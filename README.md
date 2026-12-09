@@ -1,2 +1,45 @@
 # CYSE-499-004_Assignment2_Step1-F26
-Assignment 2: Sentiment Classification with Neural Language Models
+Assignment 2: Sentiment Classification with Neural Language Models  
+
+## Instructions to Run Code:
+The file containing the code to create, train, and save the model can be found in stage1_notebook.ipynb  
+
+Incase of issues with the .ipynb file, a copy of the code in a .py file can be found in:  
+model_stage1/shantiwnadimi_neural-language-model.py
+
+Note: The .ipynb file was ran in visual studio code  
+
+to run the .ipynb file please create a venv with:
+```bash
+python3 -m venv venv
+```  
+then activate the enviornment with:
+```bash
+source venv/bin/activate
+```
+Install the dependecies found in requirements.txt with:
+```bash
+pip3 install -r requirements.txt
+```
+Finally change the .ipynb kernel to the venv created  
+More details can be found here: https://code.visualstudio.com/docs/datascience/jupyter-kernel-management  
+
+to run the .py file found in model_stage1/
+```bash
+python3 -m venv venv
+```  
+then activate the enviornment with:
+```bash
+source venv/bin/activate
+```
+Install the dependecies found in requirements.txt with:
+```bash
+pip3 install -r requirements.txt
+```
+Finally run the file with:
+```bash
+python3 shantiwnadimi_neural-language-model.py
+```
+
+## Model Checkpoint
+The model checkpoint is found in model_checkpoint/
