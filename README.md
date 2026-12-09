@@ -7,6 +7,7 @@ The file containing the code to create, train, and save the model can be found i
 Incase of issues with the .ipynb file, a copy of the code in a .py file can be found in:  
 model_stage1/shantiwnadimi_neural-language-model.py
 
+### .ipynb file
 Note: The .ipynb file was ran in visual studio code  
 
 to run the .ipynb file please create a venv with:
@@ -24,6 +25,7 @@ pip3 install -r requirements.txt
 Finally change the .ipynb kernel to the venv created  
 More details can be found here: https://code.visualstudio.com/docs/datascience/jupyter-kernel-management  
 
+### .py file
 to run the .py file found in model_stage1/
 ```bash
 python3 -m venv venv
