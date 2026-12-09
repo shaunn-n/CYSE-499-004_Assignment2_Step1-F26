@@ -26,7 +26,7 @@ Finally change the .ipynb kernel to the venv created
 More details can be found here: https://code.visualstudio.com/docs/datascience/jupyter-kernel-management  
 
 ### .py file
-to run the .py file found in model_stage1/
+to run the .py file found in model_stage1/ please create a venv with:
 ```bash
 python3 -m venv venv
 ```  
