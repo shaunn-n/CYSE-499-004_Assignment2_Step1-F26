@@ -2,8 +2,7 @@
 import sklearn #for ML models and other needed functions
 from sklearn.feature_extraction.text import TfidfVectorizer # translate our text features into numerical representations
 from sklearn.linear_model import LogisticRegression # logistic regression model for classification
-from sklearn.svm import LinearSVC
-from sklearn.metrics import accuracy_score
+from sklearn.metrics import accuracy_score, confusion_matrix
 import pandas #to process .csv files easier
 import joblib #to save a reloadable model
 
@@ -32,11 +31,12 @@ def nlm_model():
     train_x = encoder.fit_transform(raw_train_x) #encoding the training features (review text)
     test_x = encoder.transform(raw_test_x) #encoding the testing features (review text)
 
-    #nlm = LogisticRegression(class_weight='balanced', C=0.05) #using a logistic regression model since we can use a attribute to help with unbalanced data
-    nlm = LinearSVC(class_weight='balanced', C=0.05)
+    nlm = LogisticRegression(class_weight='balanced', C=0.05) #using a logistic regression model since we can use a attribute to help with unbalanced data
     nlm.fit(train_x, train_y) #training
     nlm_prediction = nlm.predict(test_x) #prediction with public test data based on trained data
     nlm_accuracy = accuracy_score(test_y, nlm_prediction) #accuracy of above prediction
+
+    print(f'Confusion Matrix: {confusion_matrix(test_y, nlm_prediction)}')
 
     return nlm, nlm_prediction, nlm_accuracy
 
@@ -44,7 +44,8 @@ def nlm_model():
 
 def main():
     stage1_model, stage1_model_predicaiton, stage1_model_accuracy = nlm_model()
-    print(f'Model Prediction: {stage1_model_predicaiton}\nModel Accuracy: {stage1_model_accuracy}')
+    #print(f'Model Prediction: {stage1_model_predicaiton}\n')
+    print(f'Model Accuracy: {stage1_model_accuracy}')
 
 if __name__ == '__main__':
     main()
