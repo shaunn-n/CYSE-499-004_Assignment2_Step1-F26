@@ -54,3 +54,8 @@ place a new .csv file that you want to predict in model_checkpoint/
 then read the comments within that file if you desire to quickly predict new data using the model/encoder  
 
 remember, you must use the venv created. The instructions to create and run the needed venv are listed above
+
+finally run the command:
+```bash
+python3 load_model.py
+```
