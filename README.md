@@ -49,7 +49,7 @@ The model and encoder was saved using the joblib module
 
 to load the mode and encoder into a custom .py file please follow this documentation: https://www.geeksforgeeks.org/machine-learning/save-and-load-machine-learning-models-in-python-with-scikit-learn/  
 
-model_checkpoint/ also has a load_model.py script that loads the model and encoder
+model_checkpoint/ also has a load_model.py script that loads the model and encoder  
 place a new .csv file that you want to predict in model_checkpoint/
 then read the comments within that file if you desire to quickly predict new data using the model/encoder  
 
