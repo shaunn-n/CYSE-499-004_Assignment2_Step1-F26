@@ -44,4 +44,6 @@ python3 shantiwnadimi_neural-language-model.py
 ```
 
 ## Model Checkpoint
-The model checkpoint is found in model_checkpoint/
+The model checkpoint is found in model_checkpoint/  
+The model was saved using the joblib module  
+to load the model please follow this documentation: https://www.geeksforgeeks.org/machine-learning/save-and-load-machine-learning-models-in-python-with-scikit-learn/  
