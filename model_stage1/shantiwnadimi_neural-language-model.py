@@ -5,6 +5,8 @@ from sklearn.linear_model import LogisticRegression # logistic regression model 
 from sklearn.metrics import accuracy_score, confusion_matrix
 import pandas #to process .csv files easier
 import joblib #to save a reloadable model
+import seaborn # for confusion matrix
+import matplotlib.pyplot as plt # for confusion matrix
 
 def read_file(fileName, label, feature):
     df = pandas.read_csv(fileName)
@@ -13,11 +15,16 @@ def read_file(fileName, label, feature):
 
     return label_array, feature_array
 
-def write_csv(fileName, data):
-    pass
+def write_csv(data):
+    df = pandas.read_csv('public_test.csv')
+    id_column = df['id'].to_numpy()
 
-def save_model(filename):
-    pass
+    new_data = {'id': id_column, 'predicted_label': data}
+    new_df = pandas.DataFrame(new_data)
+    new_df.to_csv('public_test_predictions.csv', index=False)
+
+def save_model(filename, model):
+    joblib.dump(model, open(filename, 'wb'))
 
 def nlm_model():
     #reading data
@@ -36,16 +43,27 @@ def nlm_model():
     nlm_prediction = nlm.predict(test_x) #prediction with public test data based on trained data
     nlm_accuracy = accuracy_score(test_y, nlm_prediction) #accuracy of above prediction
 
-    print(f'Confusion Matrix: {confusion_matrix(test_y, nlm_prediction)}')
+    model_cm = confusion_matrix(test_y, nlm_prediction) #confusion matrix based on test data
 
-    return nlm, nlm_prediction, nlm_accuracy
+    return nlm, nlm_prediction, nlm_accuracy, model_cm
 
 
 
 def main():
-    stage1_model, stage1_model_predicaiton, stage1_model_accuracy = nlm_model()
-    #print(f'Model Prediction: {stage1_model_predicaiton}\n')
-    print(f'Model Accuracy: {stage1_model_accuracy}')
+    stage1_model, stage1_model_predicaiton, stage1_model_accuracy, stage1_cm = nlm_model()
+    print(f'Model Accuracy: {stage1_model_accuracy}\n')
+
+    stage1_heatmap = seaborn.heatmap(stage1_cm, annot=True, fmt='d')
+    stage1_heatmap.set(xlabel= 'Predicted Label', ylabel= 'Actual Label')
+    stage1_heatmap.set_title(f'Confusion Matrix: Accuracy is {stage1_model_accuracy}')
+    plt.show()
+
+    write_csv(stage1_model_predicaiton)
+    print('ID/Model Predictions written to: public_test_predictions.csv\n')
+
+    save_model('swn-nlm_classifier-stage1_model.pkl', stage1_model)
+    print('Classifier model saved as: swn-nlm_classifier-stage1_model.pkl\n')
+
 
 if __name__ == '__main__':
     main()
