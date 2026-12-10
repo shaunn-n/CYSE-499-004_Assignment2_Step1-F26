@@ -13,7 +13,7 @@ def read_file(fileName, label, feature):
 load_classifier = joblib.load(open('swn-nlm_classifier-stage1_model.pkl', 'rb'))
 
 #load trained encoder:
-load_encoder = joblib.load(open('swn-encoder-stage1_model'), 'rb')
+load_encoder = joblib.load(open('swn-encoder-stage1_model.pkl', 'rb'))
 
 print('Model Loaded Successfully\n')
 
@@ -22,10 +22,11 @@ print('Model Loaded Successfully\n')
 #also uncomment the code below to use the model to make predictions on new data
 
 #note: your features from new .csv files must be encoded before being used with the model
-#predict_labels, predict_features = read_file('example.csv', 'label_column', 'feature_column')
+#predict_labels, raw_features = read_file('example.csv', 'label_column', 'feature_column')
+
+#predict_features = load_encoder.transform(raw_features)
 
 #classifier_predictions = load_classifier.predict(predict_features)
 #classifier_accuracy = accuracy_score(predict_labels, classifier_predictions)
 
 #print(f'Model Accuracy: {classifier_accuracy}')
-
