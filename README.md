@@ -7,6 +7,21 @@ The file containing the code to create, train, and save the model can be found i
 Incase of issues with the .ipynb file, a copy of the code in a .py file can be found in:  
 model_stage1/shantiwnadimi_neural-language-model.py
 
+## Regarding Windows users:
+If you are on windows instead of python3 use:
+```bash
+python
+```
+or
+```bash
+py
+```
+If you are on windows instead of pip3 use:
+```bash
+pip
+```
+
+
 ### .ipynb file
 Note: The .ipynb file was ran in visual studio code  
 
