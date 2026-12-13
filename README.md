@@ -59,3 +59,8 @@ finally run the command:
 ```bash
 python3 load_model.py
 ```
+
+## Stage 2 to run code:
+For stage 2 all code is in stage2_notebook.ipynb
+
+To run the code please follow the .ipynb instructions listed above
